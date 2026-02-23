@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sofia 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background: linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#000000);
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+    font-family:'Poppins',sans-serif;
+    color:white;
+    text-align:center;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.neon{
+    font-family:'Orbitron',sans-serif;
+    font-size:70px;
+    color:#ff4da6;
+    text-shadow:
+        0 0 5px #ff4da6,
+        0 0 10px #ff4da6,
+        0 0 20px #ff1a75,
+        0 0 40px #ff1a75,
+        0 0 80px #ff1a75;
+    margin-bottom:20px;
+}
+
+.container{
+    max-width:650px;
+    padding:30px;
+    backdrop-filter:blur(8px);
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    background:#ff4da6;
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+#startBtn{
+    margin-top:20px;
+}
+
+#message{
+    opacity:0;
+    transform:translateY(30px);
+    transition:all 2s ease;
+    line-height:1.8;
+    font-size:18px;
+}
+
+#message.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+#finalBtn{
+    display:none;
+    position:absolute;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4da6;
+    animation:float 7s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="neon">SOFIA 💖</div>
+
+<div class="container">
+<button id="startBtn" onclick="reveal()">Tap to Open My Heart ✨</button>
+
+<div id="message">
+Bangaram 💛<br><br>
+
+Mahal ko, my sunshine… ☀️<br><br>
+
+I miss you every second.  
+Not just sometimes. Not just at night.  
+Every single second there’s a part of me wishing you were closer.  
+
+There are moments when everything is normal…  
+and then suddenly I think about you,  
+and the distance feels louder than anything else.  
+
+You’re my comfort.  
+My peace after chaos.  
+My favorite notification.  
+My safe place.  
+
+From Mafia42 to forever… who would’ve thought?  
+
+No matter how far we are,  
+my heart somehow still chooses you — every time.  
+
+I just miss you, bangaram.  
+More than words can ever explain.
+</div>
+</div>
+
+<button id="finalBtn">Will you be mine forever? 💍</button>
+
+<script>
+function reveal(){
+    document.getElementById("startBtn").style.display="none";
+    const msg=document.getElementById("message");
+    msg.classList.add("show");
+
+    setTimeout(()=>{
+        const btn=document.getElementById("finalBtn");
+        btn.style.display="inline-block";
+        btn.style.top="75%";
+        btn.style.left="50%";
+        btn.style.transform="translateX(-50%)";
+    },2000);
+}
+
+let moves=0;
+const btn=document.getElementById("finalBtn");
+
+btn.addEventListener("mouseover", moveButton);
+btn.addEventListener("click", moveButton);
+
+function moveButton(){
+    if(moves<3){
+        const x=Math.random()*(window.innerWidth-200);
+        const y=Math.random()*(window.innerHeight-100);
+        btn.style.left=x+"px";
+        btn.style.top=y+"px";
+        moves++;
+    } else{
+        btn.removeEventListener("mouseover", moveButton);
+        btn.removeEventListener("click", moveButton);
+        btn.style.position="static";
+        btn.innerHTML="Okay… I’m forever yours, mahal ko 💖";
+    }
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
